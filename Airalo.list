@@ -1,0 +1,11 @@
+# NAME: Airalo
+# Airalo 消费版 App 域名（Shadowrocket RULE-SET）
+# UPDATED: 2026-12-11
+# 结论（2026-12-08 实测）：消费版 App 没有单独 API 域名，api.airalo.com 不存在，
+# 接口在 www.airalo.com/api/...；一条 DOMAIN-SUFFIX,airalo.com 就够了，
+# 覆盖 www、cdn-revamp、cdn、app、feature-flags 等第一方域名。
+# partners-api.airalo.com 是合作伙伴专用，不要加进消费版规则。
+# 用法（Shadowrocket 配置 [Rule] 里，在 FINAL 之前加一行，策略按需选 PROXY/DIRECT）：
+# RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Airalo.list,PROXY
+
+DOMAIN-SUFFIX,airalo.com

@@ -1,0 +1,36 @@
+# NAME: Muse
+# Muse 域名分流规则（Shadowrocket RULE-SET）
+# UPDATED: 2026-12-11
+# 核心 4 域来源：https://github.com/qq2292228620-svg/Muse.Loon.rule （Muse.list，2026-11-29 建）
+# 扩展来源：https://rules.aapls.com/RuleSet/Ai.list （Meta / Muse AI 节），以及 v2ex / linux.do / voguesly 社区抓包列表
+# ACTIVE: 12
+# AUTH-OPTIONAL-COMMENTED: 7
+# 用法（在配置 [Rule] 开头、FINAL 之前加一行，策略选美国节点）：
+# RULE-SET,https://raw.githubusercontent.com/qq2292228620-svg/Muse.Loon.rule/main/Muse.list,美国节点
+# 上面那行是上游核心 4 域版；本文件是扩展版（12 条），是本地文件、没有公开链接，
+# 要用扩展版就把下面 12 条直接写进配置 [Rule]，或用我做好的整份配置。
+# 注意：不要把 meta.com、facebook.com、facebook.net、fb.com、fbcdn.net 整域加进来，
+# 那会把 Instagram / Quest / Facebook 全拉走美国节点，连坐。登录出问题时再单独放开下面注释掉的 7 条鉴权域。
+
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,ecto1.ai
+DOMAIN-SUFFIX,ecto1usercontent.com
+DOMAIN-SUFFIX,meta-agents-apps.workers.dev
+DOMAIN,production.museai.com
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+DOMAIN,imagine.meta.com
+
+# --- 以下 7 条鉴权域默认注释掉，登录/重登失败时再去掉行首 # 放开 ---
+#DOMAIN,auth.meta.com
+#DOMAIN,accountscenter.meta.com
+#DOMAIN,meta.graph.meta.com
+#DOMAIN,ar.graph.meta.com
+#DOMAIN,graph.facebook.com
+#DOMAIN,b-graph.facebook.com
+#DOMAIN,www.facebook.com
+# DOMAIN,ep7.facebook.com  # 社区列表出现过一次，作用未确认，默认不加

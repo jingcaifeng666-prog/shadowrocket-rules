@@ -1,0 +1,20 @@
+# NAME: AppleIntelligence
+# AUTHOR: SynlenceLab
+# REPO: https://github.com/SynlenceLab/SynlenceRule
+# DESC: Apple 智能服务
+# UPDATED: 2026-12-01
+# UPSTREAM: 2025-11-10
+# DOMAIN: 6
+# TOTAL: 6
+# SOURCES: dlc, quixoticheart
+# NOTE: 镜像自上游，原文未改；用法：RULE-SET 行策略走美国节点（或等同美国节点的 AI 组），
+# 必须放在 [Rule] 里苹果服务规则（Apple/Apple.list）之前。
+# 用法（Shadowrocket 配置 [Rule] 里，在 FINAL 之前加一行）：
+# RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/AppleIntelligence.list,美国节点
+
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,apple-relay.mask.apple-dns.net
+DOMAIN,cp4.cloudflare.com
+DOMAIN,gspe1-ssl.ls.apple.com
