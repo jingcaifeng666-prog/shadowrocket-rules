@@ -23,7 +23,7 @@
 - [快速开始（3 步）](#快速开始3-步)
 - [规则详解](#规则详解)
   - [Crypto.list —— 币圈（237 条）](#cryptolist--币圈237-条)
-  - [Muse.list —— Muse（12 条）](#muselist--muse12-条)
+  - [Muse.list —— Muse（20 条）](#muselist--muse20-条)
   - [AppleIntelligence.list —— Apple Intelligence / Siri AI（26 条）](#appleintelligencelist--apple-intelligence--siri-ai26-条)
   - [Airalo.list —— Airalo（1 条）](#airalolist--airalo1-条)
 - [完整配置 Feng-Shadowrocket.conf](#完整配置-feng-shadowrocketconf)
@@ -64,7 +64,7 @@
 | 文件 | 条数 | 覆盖内容 | 建议策略 | 直链 |
 | --- | --- | --- | --- | --- |
 | `Crypto.list` | 237 | 币圈：交易所、钱包、行情数据、DeFi、NFT、链上浏览器、论坛资讯 | 币安节点（日本 + 台湾）\* | [Crypto.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Crypto.list) |
-| `Muse.list` | 12 | Muse：主站、个人虚拟机网关、Meta AI 后端、分享内容 | 美国节点 | [Muse.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Muse.list) |
+| `Muse.list` | 20 | Muse：主站、个人虚拟机网关、Meta AI 后端、分享内容 | 美国节点 | [Muse.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Muse.list) |
 | `AppleIntelligence.list` | 26 | Apple Intelligence / Siri AI：中继、Siri 搜索、Private Cloud Compute mask | 美国节点（或等同美国节点的 AI 组） | [AppleIntelligence.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/AppleIntelligence.list) |
 | `Airalo.list` | 1 | Airalo 消费版 App 全站 | PROXY / DIRECT，按需 | [Airalo.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Airalo.list) |
 
@@ -128,16 +128,17 @@ RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rule
 
 **一个提醒：** 这个规则集是整表走一个策略的，不只是币安——其他币圈 App 也会跟着走日台节点。如果你以后想让别的币圈 App 仍走美国节点，需要把币安单独的规则拆出来，放在 Crypto 规则集之前。
 
-### Muse.list —— Muse（12 条）
+### Muse.list —— Muse（20 条）
 
 **一句话：** 把 Muse App 的流量钉在美国节点上，语音通话、登录、虚拟机连接都不再因为节点地区出问题。
 
-**构成（分两档）：**
+**构成（分三档）：**
 
 | 档 | 条数 | 域名 | 说明 |
 | --- | --- | --- | --- |
 | 核心（最稳） | 4 | `muse.ai`、`metaaivm.com`、`metaaiusercontent.com`、`meta.ai` | 专门给 Muse 做的规则仓库核实过的 4 个域 |
 | 扩展 | 8 | `museai.com`、`ecto1.ai`、`ecto1usercontent.com`、`meta-agents-apps.workers.dev`、`production.museai.com`、`meta-ohttp-config-prod.fastly-edge.com`、`meta-ohttp-relay-prod.fastly-edge.com`、`imagine.meta.com` | 来自 Ai.list 与社区抓包列表 |
+| 2026-12-15 新增 | 8 | `hatch.club`、`node.hatch.one`、`genai-hatch-realtime.facebook.com`、`meta-ai-realtime.facebook.com`、`shortwave.facebook.com`、`ar-genai.graph.meta.com`、`ai.meta.com`、`aidemos.meta.com` | Synlence AI.list（2026-12-15 版）、Muse 扩展权限、社区逆向端点 |
 
 **每条是干嘛的：**
 
@@ -145,7 +146,7 @@ RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rule
 - `metaaivm.com`：你的个人虚拟机网关，App 通过 `wss://hatch.metaaivm.com` 连你的专属虚拟机，每台虚拟机还有单独的 `<vm>.metaaivm.com` 域名传文件。
 - `metaaiusercontent.com`：分享出去的对话内容、附件存在这个域名下。
 - `meta.ai`：Meta AI 后端，含 `agent.meta.ai`、`hatch-api.meta.ai`、`dev.meta.ai`。
-- 其余 8 条是 Muse 相关的扩展域名，来自第三方整理的 Ai.list 与社区列表，不是核心 4 域那种“专门给 Muse 做”的来源，但都是具体的主机名或后缀，加进来没有坏处。
+- 其余 16 条是 Muse 相关的扩展域名，来自第三方整理的 Ai.list、Synlence AI.list、Muse 扩展权限与社区逆向端点，不是核心 4 域那种“专门给 Muse 做”的来源，但都是具体的主机名或后缀，加进来没有坏处。其中 `genai-hatch-realtime.facebook.com`、`meta-ai-realtime.facebook.com` 是实时语音相关，`shortwave.facebook.com` 是语音听写 ASR 端点，`ai.meta.com`、`aidemos.meta.com` 在 meta.com 下面，`meta.ai` 后缀盖不住，所以单独列。
 
 **默认不加的 7 条鉴权域：**
 
@@ -153,7 +154,7 @@ RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rule
 
 **千万不要加的：** `meta.com`、`facebook.com`、`facebook.net`、`fb.com`、`fbcdn.net` 整域不要加。加了会把 Instagram、Quest、Facebook 全拉到美国节点去，连坐，浪费流量还可能影响别的 App。
 
-**一个诚实说明：** 实时语音通话的媒体流可能还走另外的 Meta 媒体服务器，公开资料里没列出来。如果这 12 条都走美国节点、语音还是不行，下一步是在小火箭的「连接记录」里看 Muse App 实际还连了哪些域名，再补进去，不要凭空猜。
+**一个诚实说明：** 实时语音通话的媒体流可能还走另外的 Meta 媒体服务器，公开资料里没列出来。如果这 20 条都走美国节点、语音还是不行，下一步是在小火箭的「连接记录」里看 Muse App 实际还连了哪些域名，再补进去，不要凭空猜。
 
 ### AppleIntelligence.list —— Apple Intelligence / Siri AI（26 条）
 
@@ -229,7 +230,7 @@ DOMAIN-SUFFIX,airalo.com
 | YouTube、Netflix 分组默认选择 | 从 PROXY 改成「美国节点」 |
 | 新增「币安节点」组 | `url-test`，台湾 + 日本节点正则用 `\|` 合并，自动挑延迟最低的 |
 | `[Rule]` 开头加 Crypto 规则集 | 走币安节点 |
-| `[Rule]` 开头加 Muse 12 条 | 走美国节点 |
+| `[Rule]` 开头加 Muse 20 条 | 走美国节点 |
 
 **其余全部原样：** 国内 App（抖音 / 小红书 / 微信 / 哔哩哔哩等）直连、GEOIP CN 直连、FINAL 走代理、游戏平台与 AI 分组都在、`ipv6=true / prefer-ipv6=false`、`block-quic=all-proxy`、DNS 用 doh.pub + 阿里。
 
@@ -302,6 +303,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 | 日期 | 版本 | 改动 |
 | --- | --- | --- |
 | 2026-12-15 | — | AppleIntelligence.list 更新为 26 条合并全开版：6 处来源去重（24 个唯一主机名），iPhone 真机实测核心 13 条配置模式报错、26 条全开可用 |
+| 2026-12-15 | — | Muse.list 更新为 20 条：全网复核新增 hatch.club、node.hatch.one、实时语音与听写端点、ai.meta.com 等 8 条 |
 | 2026-12-15 | — | AppleIntelligence.list 更新为 13 条合并版：6 处来源去重（24 个唯一主机名），启用核心中继 7 条、Siri / 搜索 2 条、mask 4 条，宽松通配与 Mac 专用条目注释保留 |
 | 2026-12-11 | v1.0 | 首版发布：Crypto.list（237 条）、Muse.list（12 条）、AppleIntelligence.list（6 条）、Airalo.list（1 条）、Feng-Shadowrocket.conf（完整配置 v4） |
 | 2026-12-09 | — | Crypto.list 补全：黑矩阵 200 条原样保留，补 37 条（Bitget、OKX、HTX 等） |
@@ -314,7 +316,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 ## 来源与致谢
 
 - **Crypto.list**：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 Crypto.list（200 条）原样保留；补全参考 [alexsuen/openclash-rules](https://github.com/alexsuen/openclash-rules) 的 crypto.yaml 与各家官方主域名。
-- **Muse.list**：核心 4 域来自 [qq2292228620-svg/Muse.Loon.rule](https://github.com/qq2292228620-svg/Muse.Loon.rule) 的 Muse.list；扩展参考 [rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)（Meta / Muse AI 节）与 v2ex / linux.do / voguesly 社区列表。
+- **Muse.list**：核心 4 域来自 [qq2292228620-svg/Muse.Loon.rule](https://github.com/qq2292228620-svg/Muse.Loon.rule) 的 Muse.list；扩展参考 [rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)（Meta / Muse AI 节）、[SynlenceLab/SynlenceRule 的 AI.list](https://github.com/SynlenceLab/SynlenceRule)（2026-12-15 版）、[nullgen-inc/ai-blocklist](https://github.com/nullgen-inc/ai-blocklist) 的 Muse 域名表、Muse Chrome 扩展权限与社区逆向端点，2026-12-15 全网复核后扩到 20 条。
 - **AppleIntelligence.list**：2026-12-15 合并 6 处来源——[SynlenceLab/SynlenceRule](https://github.com/SynlenceLab/SynlenceRule)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[SukkaW/Surge](https://github.com/SukkaW/Surge)、[rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[RonZhu/apple-intelligence-china-mac](https://github.com/RonZhu/apple-intelligence-china-mac) 与 dler-io/Rules，逐个抓取原文核对、去重后 26 条全部启用（真机实测核心 13 条不够）。
 - **Airalo.list**：2026-12-08 实测整理，详见本仓库的整理结论（消费版无单独 API 域名）。
 - **Feng-Shadowrocket.conf**：基于 [lazy_group.conf](https://lowertop.github.io/Shadowrocket/lazy_group.conf)（2026-12-01 版）定制。
