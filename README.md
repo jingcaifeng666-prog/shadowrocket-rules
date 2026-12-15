@@ -13,6 +13,11 @@
 <p align="center">复制一条链接，粘进小火箭，就能让对应的流量固定走你指定的节点。<br>不用再一条一条手写域名，不用再怕更新配置时把自己加的规则弄丢。</p>
 
 > 仓库地址：https://github.com/jingcaifeng666-prog/shadowrocket-rules
+>
+> Siri AI 和 Muse 已经各有单独仓库，后续更新以新仓库为准：
+> [siri-ai-shadowrocket-rules](https://github.com/jingcaifeng666-prog/siri-ai-shadowrocket-rules) ·
+> [muse-shadowrocket-rules](https://github.com/jingcaifeng666-prog/muse-shadowrocket-rules)。
+> 这个仓库继续保留 Crypto、Airalo 和完整配置。
 
 ---
 
