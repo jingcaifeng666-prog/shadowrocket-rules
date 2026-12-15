@@ -1,20 +1,47 @@
 # NAME: AppleIntelligence
-# AUTHOR: SynlenceLab
-# REPO: https://github.com/SynlenceLab/SynlenceRule
-# DESC: Apple 智能服务
-# UPDATED: 2026-12-01
-# UPSTREAM: 2025-11-10
-# DOMAIN: 6
-# TOTAL: 6
-# SOURCES: dlc, quixoticheart
-# NOTE: 镜像自上游，原文未改；用法：RULE-SET 行策略走美国节点（或等同美国节点的 AI 组），
-# 必须放在 [Rule] 里苹果服务规则（Apple/Apple.list）之前。
-# 用法（Shadowrocket 配置 [Rule] 里，在 FINAL 之前加一行）：
+# Apple Intelligence / Siri AI 域名整理（Shadowrocket RULE-SET）
+# UPDATED: 2026-12-15
+# TOTAL: 13
+# 来源（6 处，2026-12-15 逐个抓取原文核对、去重合并）：
+# 1. SynlenceLab/SynlenceRule AppleIntelligence.list（6 条，2026-12-01 版）
+# 2. iab0x00/ProxyRules Rule/AppleIntelligence.txt（10 条）
+# 3. SukkaW/Surge Source/non_ip/apple_intelligence.conf（5 条）
+# 4. rules.aapls.com Ai.list 的 Apple Intelligence 节（8 条）
+# 5. LingJingMaster/Shadowrocket-Rules AI.list 的 Apple Intelligence 节（12 条）
+# 6. RonZhu/apple-intelligence-china-mac Surge 片段（Mac 用，约 22 条）+ dler-io/Rules Complete.conf（6 条）
+# 去重后共 24 个唯一主机名 + 3 个通配/关键词模式；下面是给 iPhone 小火箭的推荐合并版（13 条）。
+# 用法（Shadowrocket 配置 [Rule] 里，在 FINAL 之前、苹果服务规则 Apple/Apple.list 之前加一行）：
 # RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/AppleIntelligence.list,美国节点
+# 策略走美国节点（或等同美国节点的 AI 组），不要选 DIRECT / 苹果服务，
+# 不要加进 HTTPS 解密，不要加进 Host。
+# 只解决分流，不保证能用 Apple Intelligence（还取决于系统语言/地区、Siri 语言、App Store 账号地区等）。
 
 DOMAIN,apple-relay.apple.com
 DOMAIN,apple-relay.cloudflare.com
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,apple-relay.mask.apple-dns.net
+DOMAIN-SUFFIX,apple-relay.akamaized.net
 DOMAIN,cp4.cloudflare.com
 DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,guzzoni.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN,mask-api.fe.apple-dns.net
+DOMAIN,mask-api.icloud.com
+DOMAIN,mask-t.apple-dns.net
+DOMAIN,mask.apple-dns.net
+
+# --- 以下为各来源有、但默认不加的（宽松兜底 / Mac 专用 / 会连坐其他苹果服务）---
+# DOMAIN-WILDCARD,*mask*.apple-dns.net
+# DOMAIN-WILDCARD,*mask*.icloud.com
+# DOMAIN-WILDCARD,*siri*.apple.com
+# DOMAIN-KEYWORD,siri
+# DOMAIN,guzzoni-apple-com.v.aaplimg.com
+# DOMAIN-SUFFIX,mask-h2.icloud.com
+# DOMAIN-SUFFIX,mask.icloud.com
+# DOMAIN-SUFFIX,gateway.icloud.com
+# DOMAIN,weatherkit.apple.com
+# DOMAIN-SUFFIX,ls.apple.com
+# DOMAIN,amp-api.apps.apple.com
+# DOMAIN,sf-api-token-service.itunes.apple.com
+# DOMAIN-SUFFIX,apps.mzstatic.com
+# api-siri-prod.apple.com 在 RonZhu 的 Mac 片段里是 skip-proxy（直连），不是走代理，iPhone 不要照抄。
