@@ -228,14 +228,15 @@ DOMAIN-SUFFIX,airalo.com
 
 如果你不想一条一条加规则，直接用这份现成的完整配置也行。
 
-**它是什么：** 基于 lazy_group.conf（2026-12-01 版）做的定制版，373 行。相对原版只改了这些：
+**它是什么：** 基于 lazy_group.conf（2026-12-01 版）做的定制版，现为 v5（2026-12-15）。相对原版只改了这些：
 
 | 改动 | 说明 |
 | --- | --- |
 | YouTube、Netflix 分组默认选择 | 从 PROXY 改成「美国节点」 |
 | 新增「币安节点」组 | `url-test`，台湾 + 日本节点正则用 `\|` 合并，自动挑延迟最低的 |
 | `[Rule]` 开头加 Crypto 规则集 | 走币安节点 |
-| `[Rule]` 开头加 Muse 20 条 | 走美国节点 |
+| `[Rule]` 开头加 Siri AI 26 条 | 走新仓库 siri-ai-shadowrocket-rules 的 RULE-SET 链接，策略 AI（美国节点），排最上面 |
+| `[Rule]` 开头加 Muse 32 条全开 | 走新仓库 muse-shadowrocket-rules 的 RULE-SET 链接，策略 AI（美国节点） |
 
 **其余全部原样：** 国内 App（抖音 / 小红书 / 微信 / 哔哩哔哩等）直连、GEOIP CN 直连、FINAL 走代理、游戏平台与 AI 分组都在、`ipv6=true / prefer-ipv6=false`、`block-quic=all-proxy`、DNS 用 doh.pub + 阿里。
 
@@ -308,6 +309,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 | 日期 | 版本 | 改动 |
 | --- | --- | --- |
 | 2026-12-15 | — | AppleIntelligence.list 更新为 26 条合并全开版：6 处来源去重（24 个唯一主机名），iPhone 真机实测核心 13 条配置模式报错、26 条全开可用 |
+| 2026-12-15 | v5 | 完整配置更新 v5：Siri AI 26 条 + Muse 32 条全开改走两个新仓库链接；Muse.list 说明同步 32 条全开 |
 | 2026-12-15 | — | Muse.list 更新为 20 条：全网复核新增 hatch.club、node.hatch.one、实时语音与听写端点、ai.meta.com 等 8 条 |
 | 2026-12-15 | — | AppleIntelligence.list 更新为 13 条合并版：6 处来源去重（24 个唯一主机名），启用核心中继 7 条、Siri / 搜索 2 条、mask 4 条，宽松通配与 Mac 专用条目注释保留 |
 | 2026-12-11 | v1.0 | 首版发布：Crypto.list（237 条）、Muse.list（12 条）、AppleIntelligence.list（6 条）、Airalo.list（1 条）、Feng-Shadowrocket.conf（完整配置 v4） |
