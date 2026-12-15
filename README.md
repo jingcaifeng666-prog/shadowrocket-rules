@@ -24,7 +24,7 @@
 - [规则详解](#规则详解)
   - [Crypto.list —— 币圈（237 条）](#cryptolist--币圈237-条)
   - [Muse.list —— Muse（12 条）](#muselist--muse12-条)
-  - [AppleIntelligence.list —— Apple Intelligence / Siri AI（13 条）](#appleintelligencelist--apple-intelligence--siri-ai13-条)
+  - [AppleIntelligence.list —— Apple Intelligence / Siri AI（26 条）](#appleintelligencelist--apple-intelligence--siri-ai26-条)
   - [Airalo.list —— Airalo（1 条）](#airalolist--airalo1-条)
 - [完整配置 Feng-Shadowrocket.conf](#完整配置-feng-shadowrocketconf)
 - [顺序：规则放错位置等于没加](#顺序规则放错位置等于没加)
@@ -65,7 +65,7 @@
 | --- | --- | --- | --- | --- |
 | `Crypto.list` | 237 | 币圈：交易所、钱包、行情数据、DeFi、NFT、链上浏览器、论坛资讯 | 币安节点（日本 + 台湾）\* | [Crypto.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Crypto.list) |
 | `Muse.list` | 12 | Muse：主站、个人虚拟机网关、Meta AI 后端、分享内容 | 美国节点 | [Muse.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Muse.list) |
-| `AppleIntelligence.list` | 13 | Apple Intelligence / Siri AI：中继、Siri 搜索、Private Cloud Compute mask | 美国节点（或等同美国节点的 AI 组） | [AppleIntelligence.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/AppleIntelligence.list) |
+| `AppleIntelligence.list` | 26 | Apple Intelligence / Siri AI：中继、Siri 搜索、Private Cloud Compute mask | 美国节点（或等同美国节点的 AI 组） | [AppleIntelligence.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/AppleIntelligence.list) |
 | `Airalo.list` | 1 | Airalo 消费版 App 全站 | PROXY / DIRECT，按需 | [Airalo.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Airalo.list) |
 
 \* **币安节点不是机场自带的组，是你配置里自己建的一个组**：一个 `url-test` 组，把台湾节点和日本节点的正则用 `|` 合并，自动在日台节点里挑延迟最低的。没有日台节点时这个组会是空的，规则也就落不到节点上——先确认你的订阅里有日本、台湾节点。
@@ -155,11 +155,11 @@ RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rule
 
 **一个诚实说明：** 实时语音通话的媒体流可能还走另外的 Meta 媒体服务器，公开资料里没列出来。如果这 12 条都走美国节点、语音还是不行，下一步是在小火箭的「连接记录」里看 Muse App 实际还连了哪些域名，再补进去，不要凭空猜。
 
-### AppleIntelligence.list —— Apple Intelligence / Siri AI（13 条）
+### AppleIntelligence.list —— Apple Intelligence / Siri AI（26 条）
 
 **一句话：** 让 Apple Intelligence 和 Siri AI 的流量走美国节点，而不是落在苹果服务直连规则里。
 
-**13 条域名（2026-12-15 合并版，iPhone 用）：**
+**26 条域名（2026-12-15 合并全开版，iPhone 真机实测可用）：**
 
 ```
 DOMAIN,apple-relay.apple.com
@@ -175,13 +175,26 @@ DOMAIN,mask-api.fe.apple-dns.net
 DOMAIN,mask-api.icloud.com
 DOMAIN,mask-t.apple-dns.net
 DOMAIN,mask.apple-dns.net
+DOMAIN-WILDCARD,*mask*.apple-dns.net
+DOMAIN-WILDCARD,*mask*.icloud.com
+DOMAIN-WILDCARD,*siri*.apple.com
+DOMAIN-KEYWORD,siri
+DOMAIN,guzzoni-apple-com.v.aaplimg.com
+DOMAIN-SUFFIX,mask-h2.icloud.com
+DOMAIN-SUFFIX,mask.icloud.com
+DOMAIN-SUFFIX,gateway.icloud.com
+DOMAIN,weatherkit.apple.com
+DOMAIN-SUFFIX,ls.apple.com
+DOMAIN,amp-api.apps.apple.com
+DOMAIN,sf-api-token-service.itunes.apple.com
+DOMAIN-SUFFIX,apps.mzstatic.com
 ```
 
-**构成：** 前 7 条是核心中继，`guzzoni.apple.com` 和 `smoot.apple.com` 是 Siri / 搜索，后 4 条是 Private Cloud Compute 的 mask 接口。
+**构成：** 前 13 条是核心版（核心中继 7 条、Siri / 搜索 2 条、Private Cloud Compute 的 mask 接口 4 条），后 13 条是扩展版（mask / siri 通配与关键词、iCloud gateway、天气、位置、App Store 令牌等）。
 
-**来源：** 2026-12-15 逐个抓取 6 处原文核对后去重合并：SynlenceLab/SynlenceRule（6 条）、iab0x00/ProxyRules（10 条）、SukkaW/Surge（5 条）、rules.aapls.com 的 Ai.list（Apple Intelligence 节 8 条）、LingJingMaster/Shadowrocket-Rules（Apple 节 12 条）、RonZhu/apple-intelligence-china-mac 的 Mac 片段（约 22 条）与 dler-io/Rules。去重后共 24 个唯一主机名加 3 个通配 / 关键词模式，本文件只启用上面 13 条。
+**来源：** 2026-12-15 逐个抓取 6 处原文核对后去重合并：SynlenceLab/SynlenceRule（6 条）、iab0x00/ProxyRules（10 条）、SukkaW/Surge（5 条）、rules.aapls.com 的 Ai.list（Apple Intelligence 节 8 条）、LingJingMaster/Shadowrocket-Rules（Apple 节 12 条）、RonZhu/apple-intelligence-china-mac 的 Mac 片段（约 22 条）与 dler-io/Rules。去重后共 24 个唯一主机名加 3 个通配 / 关键词模式，本文件 26 条全部启用。
 
-**默认不加的：** `*siri*.apple.com`、`*mask*.apple-dns.net`、`*mask*.icloud.com` 等通配和 `DOMAIN-KEYWORD,siri` 太宽；`ls.apple.com`、`apps.mzstatic.com` 是大后缀，加了会把别的苹果服务也拉到美国节点；`api-siri-prod.apple.com` 在 Mac 片段里是直连（skip-proxy），不是走代理，iPhone 不要照抄。这些在 `AppleIntelligence.list` 文件里都注释保留，需要时再逐条放开。
+**为什么全开：** 2026-12-15 iPhone 真机实测，只启用核心 13 条时配置模式 Siri AI 报错（全局代理能用、规则已排最上面），26 条全启用后配置模式可用，说明缺的域名在后 13 条里，具体哪几条未逐条排查。取舍是通配、关键词和 `ls.apple.com`、`apps.mzstatic.com` 大后缀会把天气、App Store 令牌等少量苹果服务也拉到美国节点。`api-siri-prod.apple.com` 在 Mac 片段里是直连（skip-proxy），不是走代理，未收录。仓库里的 `AppleIntelligence-Full.list` 是同一份 26 条的测试版文件，与正式版内容一致。
 
 **用法要点（只解决分流，不保证能用 Apple Intelligence）：**
 
@@ -288,6 +301,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 
 | 日期 | 版本 | 改动 |
 | --- | --- | --- |
+| 2026-12-15 | — | AppleIntelligence.list 更新为 26 条合并全开版：6 处来源去重（24 个唯一主机名），iPhone 真机实测核心 13 条配置模式报错、26 条全开可用 |
 | 2026-12-15 | — | AppleIntelligence.list 更新为 13 条合并版：6 处来源去重（24 个唯一主机名），启用核心中继 7 条、Siri / 搜索 2 条、mask 4 条，宽松通配与 Mac 专用条目注释保留 |
 | 2026-12-11 | v1.0 | 首版发布：Crypto.list（237 条）、Muse.list（12 条）、AppleIntelligence.list（6 条）、Airalo.list（1 条）、Feng-Shadowrocket.conf（完整配置 v4） |
 | 2026-12-09 | — | Crypto.list 补全：黑矩阵 200 条原样保留，补 37 条（Bitget、OKX、HTX 等） |
@@ -301,7 +315,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 
 - **Crypto.list**：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 Crypto.list（200 条）原样保留；补全参考 [alexsuen/openclash-rules](https://github.com/alexsuen/openclash-rules) 的 crypto.yaml 与各家官方主域名。
 - **Muse.list**：核心 4 域来自 [qq2292228620-svg/Muse.Loon.rule](https://github.com/qq2292228620-svg/Muse.Loon.rule) 的 Muse.list；扩展参考 [rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)（Meta / Muse AI 节）与 v2ex / linux.do / voguesly 社区列表。
-- **AppleIntelligence.list**：2026-12-15 合并 6 处来源——[SynlenceLab/SynlenceRule](https://github.com/SynlenceLab/SynlenceRule)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[SukkaW/Surge](https://github.com/SukkaW/Surge)、[rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[RonZhu/apple-intelligence-china-mac](https://github.com/RonZhu/apple-intelligence-china-mac) 与 dler-io/Rules，逐个抓取原文核对、去重后启用 13 条。
+- **AppleIntelligence.list**：2026-12-15 合并 6 处来源——[SynlenceLab/SynlenceRule](https://github.com/SynlenceLab/SynlenceRule)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[SukkaW/Surge](https://github.com/SukkaW/Surge)、[rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[RonZhu/apple-intelligence-china-mac](https://github.com/RonZhu/apple-intelligence-china-mac) 与 dler-io/Rules，逐个抓取原文核对、去重后 26 条全部启用（真机实测核心 13 条不够）。
 - **Airalo.list**：2026-12-08 实测整理，详见本仓库的整理结论（消费版无单独 API 域名）。
 - **Feng-Shadowrocket.conf**：基于 [lazy_group.conf](https://lowertop.github.io/Shadowrocket/lazy_group.conf)（2026-12-01 版）定制。
 - 感谢以上上游作者。规则本身是公开信息的整理，版权归各自原作者所有。
