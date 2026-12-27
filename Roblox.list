@@ -1,0 +1,50 @@
+# NAME: Roblox
+# Roblox 域名（Shadowrocket RULE-SET），18 条全开
+# UPDATED: 2026-12-27
+#
+# 为什么只有 18 条：Roblox 的登录、接口、进游戏、素材全在 roblox.com 和
+# rbxcdn.com 的子域名下面（auth / apis / games / gamejoin / assetdelivery /
+# clientsettings / clientsettingscdn / chat / captcha 等），一条 DOMAIN-SUFFIX
+# 就把子域名全盖住了，不用把上百个 api 子域名逐条抄进来。
+#
+# 先说清一件容易误会的事：这份清单管的是域名流量（登录、找服务器、加载素材）。
+# 真正进游戏之后，游戏本体走的是 UDP 49152-65535 直连游戏服务器 IP，
+# 不走域名，域名规则管不着它。所以「有时候能进、有时候进不去」多半不是
+# 域名漏了，而是 UDP 那一段：节点不支持 UDP 转发、或者自动测速组中途换了节点。
+# 排查和改法写在仓库 README 的 Roblox 一节里。
+#
+# 用法（Shadowrocket 配置 [Rule] 开头、FINAL 之前加一行）：
+# RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Roblox.list,DIRECT
+# 策略怎么选：人在能直连 Roblox 的地区就选 DIRECT，最稳；
+# 必须走代理就选一个固定、低延迟、支持 UDP 转发的节点，
+# 不要选 url-test 自动切换的组，游戏途中换节点等于换出口 IP，容易掉线进不去。
+#
+# 下面 18 条默认全开。最后 4 条是中国区域名（罗布乐思），不玩国服可以
+# 下载后改本地规则、行首加 # 关掉，其余 14 条别关。
+# arkoselabs 只收 Roblox 用的两个主机名，没有整域收，免得连坐别的网站的人机验证。
+
+# 核心：网站 / 登录 / 接口 / 进游戏 / 素材 CDN
+DOMAIN-SUFFIX,roblox.com
+DOMAIN-SUFFIX,rbxcdn.com
+DOMAIN-SUFFIX,rbxcdn.net
+DOMAIN-SUFFIX,robloxcdn.com
+
+# 基础设施与短域名 / 跳转
+DOMAIN-SUFFIX,rbxinfra.com
+DOMAIN-SUFFIX,rbxinfra.net
+DOMAIN-SUFFIX,blox.com
+DOMAIN-SUFFIX,rbx.com
+DOMAIN-SUFFIX,rblx.co
+DOMAIN-SUFFIX,roblox.net
+DOMAIN-SUFFIX,robux.com
+DOMAIN-SUFFIX,robloxlabs.com
+
+# 人机验证（Roblox 官方网络清单里点名的两个主机名）
+DOMAIN,cdn.arkoselabs.com
+DOMAIN,roblox-api.arkoselabs.com
+
+# 中国区（罗布乐思），不玩国服可关
+DOMAIN-SUFFIX,roblox.cn
+DOMAIN-SUFFIX,rbx.cn
+DOMAIN-SUFFIX,robloxdev.cn
+DOMAIN,roblox.qq.com

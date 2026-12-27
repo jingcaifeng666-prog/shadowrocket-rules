@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/平台-iOS-000000?style=flat-square" alt="Platform: iOS">
 </p>
 
-<p align="center"><b>Shadowrocket（小火箭）分流规则集：币圈、Muse、Apple Intelligence、Airalo，外加一份开箱即用的完整配置。</b></p>
+<p align="center"><b>Shadowrocket（小火箭）分流规则集：币圈、Muse、Apple Intelligence、Airalo、Roblox，外加一份开箱即用的完整配置。</b></p>
 
 <p align="center">复制一条链接，粘进小火箭，就能让对应的流量固定走你指定的节点。<br>不用再一条一条手写域名，不用再怕更新配置时把自己加的规则弄丢。</p>
 
@@ -17,7 +17,7 @@
 > Siri AI 和 Muse 已经各有单独仓库，后续更新以新仓库为准：
 > [siri-ai-shadowrocket-rules](https://github.com/jingcaifeng666-prog/siri-ai-shadowrocket-rules) ·
 > [muse-shadowrocket-rules](https://github.com/jingcaifeng666-prog/muse-shadowrocket-rules)。
-> 这个仓库继续保留 Crypto、Airalo 和完整配置。
+> 这个仓库继续保留 Crypto、Airalo、Roblox 和完整配置。
 
 ---
 
@@ -31,6 +31,7 @@
   - [Muse.list —— Muse（20 条）](#muselist--muse20-条)
   - [AppleIntelligence.list —— Apple Intelligence / Siri AI（26 条）](#appleintelligencelist--apple-intelligence--siri-ai26-条)
   - [Airalo.list —— Airalo（1 条）](#airalolist--airalo1-条)
+  - [Roblox.list —— Roblox（18 条）](#robloxlist--roblox18-条)
 - [完整配置 Feng-Shadowrocket.conf](#完整配置-feng-shadowrocketconf)
 - [顺序：规则放错位置等于没加](#顺序规则放错位置等于没加)
 - [常见问题 FAQ](#常见问题-faq)
@@ -58,7 +59,8 @@
 - 玩币安、OKX、Bybit 等交易所，需要把币圈流量固定走日本 / 台湾节点的用户；
 - 用 Muse，需要把 Muse 的流量固定走美国节点的用户（实时语音通话目前只放开美国、加拿大）；
 - 想用 Apple Intelligence，又不想让它的流量落在苹果服务直连规则里的用户；
-- 用 Airalo 买 eSIM，想让它稳定走代理或直连的用户。
+- 用 Airalo 买 eSIM，想让它稳定走代理或直连的用户；
+- 玩 Roblox，老是「有时候能进游戏、有时候进不去」，想把域名流量钉死、顺带把 UDP 那段理顺的用户。
 
 **不适合谁：** 不用 Shadowrocket 的用户（Clash / Surge / Loon 的规则格式不一样，这些 `.list` 文件不能直接拿去用）；以及只想“全局代理一把梭”的用户——这个仓库是给想精细化分流的人准备的。
 
@@ -72,6 +74,7 @@
 | `Muse.list` | 20 | Muse：主站、个人虚拟机网关、Meta AI 后端、分享内容 | 美国节点 | [Muse.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Muse.list) |
 | `AppleIntelligence.list` | 26 | Apple Intelligence / Siri AI：中继、Siri 搜索、Private Cloud Compute mask | 美国节点（或等同美国节点的 AI 组） | [AppleIntelligence.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/AppleIntelligence.list) |
 | `Airalo.list` | 1 | Airalo 消费版 App 全站 | PROXY / DIRECT，按需 | [Airalo.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Airalo.list) |
+| `Roblox.list` | 18 | Roblox：登录、接口、进游戏、素材 CDN、人机验证 | DIRECT，或固定低延迟支持 UDP 的节点（不要自动切换组） | [Roblox.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Roblox.list) |
 
 \* **币安节点不是机场自带的组，是你配置里自己建的一个组**：一个 `url-test` 组，把台湾节点和日本节点的正则用 `|` 合并，自动在日台节点里挑延迟最低的。没有日台节点时这个组会是空的，规则也就落不到节点上——先确认你的订阅里有日本、台湾节点。
 
@@ -102,6 +105,7 @@ RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rule
 RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Muse.list,美国节点
 RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/AppleIntelligence.list,美国节点
 RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Airalo.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Roblox.list,DIRECT
 ```
 
 ### 第 3 步：验证
@@ -222,6 +226,36 @@ DOMAIN-SUFFIX,airalo.com
 
 **不要加的：** `partners-api.airalo.com` 是合作伙伴 / 分销商专用接口，不要加进消费版规则。第三方（支付、登录、统计、推送）的域名也没有列进来——那条规则的目标是“让 App 能正常用”，不是“把 App 的所有流量都路由过去”。
 
+### Roblox.list —— Roblox（18 条）
+
+**一句话：** Roblox 的域名其实就这么几个，18 条全开盖完；「有时候能进、有时候进不去」多半不是域名漏了，是进游戏那段 UDP 的问题，这节一起说清。
+
+**为什么 18 条就够：** 登录（`auth.roblox.com`）、接口（`apis.roblox.com`、`games.roblox.com`）、进游戏（`gamejoin.roblox.com`、`assetgame.roblox.com`）、客户端配置（`clientsettings.roblox.com`、`clientsettingscdn.roblox.com`）、素材（`assetdelivery.roblox.com`、`setup.rbxcdn.com`、`js.rbxcdn.com`、`static.rbxcdn.com`）、聊天和验证码（`chat.roblox.com`、`captcha.roblox.com`）——全是 `roblox.com` 和 `rbxcdn.com` 的子域名。`DOMAIN-SUFFIX` 一条就把子域名全盖住，把上百个 api 子域名逐条抄进来只是看着多，没有用。
+
+**18 条构成：**
+
+| 部分 | 条数 | 域名 | 说明 |
+| --- | --- | --- | --- |
+| 核心 | 4 | `roblox.com`、`rbxcdn.com`、`rbxcdn.net`、`robloxcdn.com` | 网站、登录、接口、进游戏、素材和更新 CDN |
+| 基础设施与短域名 | 8 | `rbxinfra.com`、`rbxinfra.net`、`blox.com`、`rbx.com`、`rblx.co`、`roblox.net`、`robux.com`、`robloxlabs.com` | Roblox 自有基础设施、短链和跳转域名 |
+| 人机验证 | 2 | `cdn.arkoselabs.com`、`roblox-api.arkoselabs.com` | Roblox 官方网络清单里点名的两个主机名；只收这两个，不整域收 `arkoselabs.com`，免得连坐别的网站的验证 |
+| 中国区 | 4 | `roblox.cn`、`rbx.cn`、`robloxdev.cn`、`roblox.qq.com` | 罗布乐思。不玩国服可以下载后改本地规则、行首加 `#` 关掉这 4 条，其余 14 条别关 |
+
+**策略怎么选：**
+
+- 人在能直连 Roblox 的地区：选 **DIRECT**。游戏对延迟最敏感，能直连就别绕节点，这是最稳的。
+- 必须走代理：选一个**固定、低延迟、支持 UDP 转发**的节点。不要选 `url-test` 自动切换的组——游戏途中它一测速换了节点，你的出口 IP 就变了，轻则掉线，重则进不去。订阅设置里的「UDP 转发」要保持开启。
+
+**真正卡住进游戏的，往往是 UDP 那段：**
+
+点进游戏之后，游戏本体走的是 **UDP 49152–65535**，直连游戏服务器的 IP，不走域名。所以域名规则写得再全，也管不着这一段。「有时候能进、有时候进不去」最常见的就是这里出问题：
+
+1. **节点不支持 UDP 转发。** 懒人配置里有一行 `udp-policy-not-supported-behaviour = REJECT`，意思是 UDP 流量匹配到不支持 UDP 的节点时直接拒绝。自动组这轮挑的节点支持 UDP 就能进，下一轮挑到不支持的就进不去——症状正好是时好时坏。能直连的话，把这行改成 `DIRECT`，UDP 就直连出去，不再被拒；必须走代理的话，换支持 UDP 的节点。
+2. **自动切换组中途换节点。** 同上，固定一个节点玩。
+3. **启动游戏本身不支持代理。** Roblox 官方网络说明里写了，点 Play 启动游戏这一步目前不支持代理，`assetgame.roblox.com` 要能直接到达。这也是能直连就 DIRECT 的原因之一。
+
+**一个诚实说明：** 这份清单是公开资料整理（Roblox 官方教育网络域名清单、社区 API 域名整理、各家 DNS 过滤的 Roblox 服务域名表），没有真机抓包逐条核实。域名部分基本不会漏，漏的只会是游戏服务器那段 IP 流量——那段本来就没有域名可写，靠上面 UDP 三条解决。
+
 ---
 
 ## 完整配置 Feng-Shadowrocket.conf
@@ -298,7 +332,11 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 
 不能直接用。`.list` 是 Shadowrocket 的 RULE-SET 格式，Clash 用的是 YAML，Surge / Loon 各有自己的格式。虽然域名本身是一样的，但格式要转换，不要直接把文件后缀一改就粘过去。
 
-**Q9：HTTPS 解密要不要开？要不要加 `*.apple.com`？**
+**Q9：Roblox 加了规则还是有时候进不去游戏，怎么办？**
+
+先别怀疑域名漏了。进游戏之后走的是 UDP 49152–65535 直连服务器 IP，域名规则管不着。按顺序查：① 策略是不是 DIRECT，或者固定低延迟支持 UDP 的节点（自动切换组先换掉）；② 订阅的「UDP 转发」开着没有；③ 配置里 `udp-policy-not-supported-behaviour` 是不是 `REJECT`，能直连就改 `DIRECT`。三样都对了还进不去，再看小火箭连接记录里 Roblox 实际连了什么。
+
+**Q10：HTTPS 解密要不要开？要不要加 `*.apple.com`？**
 
 只连美国节点看 YouTube / Netflix 4K，HTTPS 解密本身可以不开，代理照样走。只有去广告、改写这类要看 HTTPS 内容的模块才需要解密。`*.apple.com`、`*.icloud.com` 不要加进解密域名——加了 App Store、iCloud 同步、Apple ID 登录、iMessage / FaceTime 大概率出问题，苹果有证书锁定。
 
@@ -308,6 +346,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 
 | 日期 | 版本 | 改动 |
 | --- | --- | --- |
+| 2026-12-27 | — | 新增 Roblox.list（18 条全开）：核心后缀盖全部子域名，附 UDP 进不去游戏的排查（节点 UDP 支持、自动切换组、启动不支持代理） |
 | 2026-12-15 | — | AppleIntelligence.list 更新为 26 条合并全开版：6 处来源去重（24 个唯一主机名），iPhone 真机实测核心 13 条配置模式报错、26 条全开可用 |
 | 2026-12-15 | v5 | 完整配置更新 v5：Siri AI 26 条 + Muse 32 条全开改走两个新仓库链接；Muse.list 说明同步 32 条全开 |
 | 2026-12-15 | — | Muse.list 更新为 20 条：全网复核新增 hatch.club、node.hatch.one、实时语音与听写端点、ai.meta.com 等 8 条 |
@@ -326,6 +365,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 - **Muse.list**：核心 4 域来自 [qq2292228620-svg/Muse.Loon.rule](https://github.com/qq2292228620-svg/Muse.Loon.rule) 的 Muse.list；扩展参考 [rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)（Meta / Muse AI 节）、[SynlenceLab/SynlenceRule 的 AI.list](https://github.com/SynlenceLab/SynlenceRule)（2026-12-15 版）、[nullgen-inc/ai-blocklist](https://github.com/nullgen-inc/ai-blocklist) 的 Muse 域名表、Muse Chrome 扩展权限与社区逆向端点，2026-12-15 全网复核后扩到 20 条。
 - **AppleIntelligence.list**：2026-12-15 合并 6 处来源——[SynlenceLab/SynlenceRule](https://github.com/SynlenceLab/SynlenceRule)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[SukkaW/Surge](https://github.com/SukkaW/Surge)、[rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[RonZhu/apple-intelligence-china-mac](https://github.com/RonZhu/apple-intelligence-china-mac) 与 dler-io/Rules，逐个抓取原文核对、去重后 26 条全部启用（真机实测核心 13 条不够）。
 - **Airalo.list**：2026-12-08 实测整理，详见本仓库的整理结论（消费版无单独 API 域名）。
+- **Roblox.list**：2026-12-27 整理，参考 Roblox 官方教育网络域名清单（14 个主机名 + UDP 49152–65535 + 启动不支持代理）、社区 Roblox API 域名整理与 DNS 过滤服务常用的 Roblox 域名表，合并成 18 条后缀 / 主机名规则。
 - **Feng-Shadowrocket.conf**：基于 [lazy_group.conf](https://lowertop.github.io/Shadowrocket/lazy_group.conf)（2026-12-01 版）定制。
 - 感谢以上上游作者。规则本身是公开信息的整理，版权归各自原作者所有。
 
