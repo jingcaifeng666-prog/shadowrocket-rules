@@ -1,11 +1,12 @@
 # NAME: Roblox
-# Roblox 域名（Shadowrocket RULE-SET），18 条全开
+# Roblox 全部域名（Shadowrocket RULE-SET），214 条全开，疑似相关的一并收
 # UPDATED: 2026-12-27
 #
-# 为什么只有 18 条：Roblox 的登录、接口、进游戏、素材全在 roblox.com 和
-# rbxcdn.com 的子域名下面（auth / apis / games / gamejoin / assetdelivery /
-# clientsettings / clientsettingscdn / chat / captcha 等），一条 DOMAIN-SUFFIX
-# 就把子域名全盖住了，不用把上百个 api 子域名逐条抄进来。
+# 统计口径（2026-12-27 全网核对）：Roblox 官方教育网络域名清单、社区
+# Roblox API 域名整理、DNS 过滤服务常用的 Roblox 服务域名表、社区维护的
+# Roblox 主域名清单，全部合并去重。主域名用 DOMAIN-SUFFIX 后缀匹配，
+# 子域名本来就全盖住；下面又把已知子域名逐条列了一遍，是防漏、防以后改名，
+# 不是重复劳动。最后两条关键词兜底，域名里带 roblox / rbxcdn 的全收。
 #
 # 先说清一件容易误会的事：这份清单管的是域名流量（登录、找服务器、加载素材）。
 # 真正进游戏之后，游戏本体走的是 UDP 49152-65535 直连游戏服务器 IP，
@@ -19,32 +20,230 @@
 # 必须走代理就选一个固定、低延迟、支持 UDP 转发的节点，
 # 不要选 url-test 自动切换的组，游戏途中换节点等于换出口 IP，容易掉线进不去。
 #
-# 下面 18 条默认全开。最后 4 条是中国区域名（罗布乐思），不玩国服可以
-# 下载后改本地规则、行首加 # 关掉，其余 14 条别关。
-# arkoselabs 只收 Roblox 用的两个主机名，没有整域收，免得连坐别的网站的人机验证。
+# 214 条默认全开，包括中国区、各国域名、疑似备用域名和关键词兜底。
+# 不想要哪部分，下载后改本地规则、行首加 # 关掉即可，README 里写了每部分是干嘛的。
 
-# 核心：网站 / 登录 / 接口 / 进游戏 / 素材 CDN
-DOMAIN-SUFFIX,roblox.com
+# 全部主域名（后缀匹配，子域名全盖住；含疑似/备用/各国域名，默认全开）
+DOMAIN-SUFFIX,arkoselabs.com
+DOMAIN-SUFFIX,blox.com
+DOMAIN-SUFFIX,di-rbx.com
+DOMAIN-SUFFIX,goblocks.com
+DOMAIN-SUFFIX,goblox.com
+DOMAIN-SUFFIX,gooblox.com
+DOMAIN-SUFFIX,humancoexperience.com
+DOMAIN-SUFFIX,luau-lang.org
+DOMAIN-SUFFIX,luau.org
+DOMAIN-SUFFIX,luobu.biz
+DOMAIN-SUFFIX,luobu.info
+DOMAIN-SUFFIX,luobu.io
+DOMAIN-SUFFIX,luobu.org
+DOMAIN-SUFFIX,rblx.co
+DOMAIN-SUFFIX,rblx.com
+DOMAIN-SUFFIX,rbx-stage.com
+DOMAIN-SUFFIX,rbx.cn
+DOMAIN-SUFFIX,rbx.com
+DOMAIN-SUFFIX,rbx.dev
+DOMAIN-SUFFIX,rbxcdn-cn.com
 DOMAIN-SUFFIX,rbxcdn.com
 DOMAIN-SUFFIX,rbxcdn.net
-DOMAIN-SUFFIX,robloxcdn.com
-
-# 基础设施与短域名 / 跳转
 DOMAIN-SUFFIX,rbxinfra.com
 DOMAIN-SUFFIX,rbxinfra.net
-DOMAIN-SUFFIX,blox.com
-DOMAIN-SUFFIX,rbx.com
-DOMAIN-SUFFIX,rblx.co
+DOMAIN-SUFFIX,rbxlabs.com
+DOMAIN-SUFFIX,rbxtrk.com
+DOMAIN-SUFFIX,ro-blox.com
+DOMAIN-SUFFIX,roadblocks.com
+DOMAIN-SUFFIX,roblocks.com
+DOMAIN-SUFFIX,roblox.app
+DOMAIN-SUFFIX,roblox.ca
+DOMAIN-SUFFIX,roblox.cc
+DOMAIN-SUFFIX,roblox.cl
+DOMAIN-SUFFIX,roblox.cn
+DOMAIN-SUFFIX,roblox.co.jp
+DOMAIN-SUFFIX,roblox.co.uk
+DOMAIN-SUFFIX,roblox.com
+DOMAIN-SUFFIX,roblox.de
+DOMAIN-SUFFIX,roblox.dev
+DOMAIN-SUFFIX,roblox.dk
+DOMAIN-SUFFIX,roblox.eu
+DOMAIN-SUFFIX,roblox.fr
+DOMAIN-SUFFIX,roblox.hu
+DOMAIN-SUFFIX,roblox.in
+DOMAIN-SUFFIX,roblox.it
+DOMAIN-SUFFIX,roblox.jp
+DOMAIN-SUFFIX,roblox.kr
+DOMAIN-SUFFIX,roblox.mx
 DOMAIN-SUFFIX,roblox.net
-DOMAIN-SUFFIX,robux.com
+DOMAIN-SUFFIX,roblox.org
+DOMAIN-SUFFIX,roblox.ph
+DOMAIN-SUFFIX,roblox.pt
+DOMAIN-SUFFIX,roblox.sk
+DOMAIN-SUFFIX,roblox.tv
+DOMAIN-SUFFIX,roblox.uk
+DOMAIN-SUFFIX,roblox.us
+DOMAIN-SUFFIX,roblox.vn
+DOMAIN-SUFFIX,robloxads.com
+DOMAIN-SUFFIX,robloxcdn.com
+DOMAIN-SUFFIX,robloxcdn.net
+DOMAIN-SUFFIX,robloxcorp.com
+DOMAIN-SUFFIX,robloxcorporation.com
+DOMAIN-SUFFIX,robloxdev.cn
+DOMAIN-SUFFIX,robloxdev.com
+DOMAIN-SUFFIX,robloxgame.com
+DOMAIN-SUFFIX,robloxlabs.cn
 DOMAIN-SUFFIX,robloxlabs.com
+DOMAIN-SUFFIX,robloxmail.com
+DOMAIN-SUFFIX,robloxmedia.com
+DOMAIN-SUFFIX,robloxrcs.com
+DOMAIN-SUFFIX,robloxtechtalks.com
+DOMAIN-SUFFIX,robloxtoy.com
+DOMAIN-SUFFIX,robloxuniverse.com
+DOMAIN-SUFFIX,robux.com
+DOMAIN-SUFFIX,rowblocks.com
+DOMAIN-SUFFIX,rowblox.com
+DOMAIN-SUFFIX,tryroblox.com
+DOMAIN-SUFFIX,youmakethegame.com
+DOMAIN-SUFFIX,youmakethegames.com
 
-# 人机验证（Roblox 官方网络清单里点名的两个主机名）
+# roblox.com 已知子域名明细（官方网络清单 + 社区 API 整理；后缀已盖住，逐条列出防漏防改）
+DOMAIN,abtesting.roblox.com
+DOMAIN,accountinformation.roblox.com
+DOMAIN,accountsettings.roblox.com
+DOMAIN,adconfiguration.roblox.com
+DOMAIN,ads.roblox.com
+DOMAIN,adserver.roblox.com
+DOMAIN,adspolicy.roblox.com
+DOMAIN,api.roblox.com
+DOMAIN,apis.roblox.com
+DOMAIN,assetdelivery.roblox.com
+DOMAIN,assetgame.roblox.com
+DOMAIN,auth.roblox.com
+DOMAIN,avatar.roblox.com
+DOMAIN,avatar.api.roblox.com
+DOMAIN,badges.roblox.com
+DOMAIN,billing.roblox.com
+DOMAIN,captcha.roblox.com
+DOMAIN,catalog.roblox.com
+DOMAIN,catalog.api.roblox.com
+DOMAIN,cdn.roblox.com
+DOMAIN,cdnproviders.roblox.com
+DOMAIN,chat.roblox.com
+DOMAIN,chatmoderation.roblox.com
+DOMAIN,chatrealtime.roblox.com
+DOMAIN,chatsite.roblox.com
+DOMAIN,clicks.roblox.com
+DOMAIN,client.roblox.com
+DOMAIN,client-telemetry.roblox.com
+DOMAIN,clientsettings.roblox.com
+DOMAIN,clientsettings.api.roblox.com
+DOMAIN,clientsettingscdn.roblox.com
+DOMAIN,contacts.roblox.com
+DOMAIN,contentdelivery.roblox.com
+DOMAIN,contentstore.roblox.com
+DOMAIN,corp.roblox.com
+DOMAIN,develop.roblox.com
+DOMAIN,develop.api.roblox.com
+DOMAIN,devforum.roblox.com
+DOMAIN,discussions.roblox.com
+DOMAIN,economy.roblox.com
+DOMAIN,economycdn.roblox.com
+DOMAIN,economycreatorstats.roblox.com
+DOMAIN,ecs.roblox.com
+DOMAIN,ecsv2.roblox.com
+DOMAIN,engagementpayouts.roblox.com
+DOMAIN,ephemeralcounters.api.roblox.com
+DOMAIN,followings.roblox.com
+DOMAIN,friends.roblox.com
+DOMAIN,friends.api.roblox.com
+DOMAIN,gameanalytics.roblox.com
+DOMAIN,gameinternationalization.roblox.com
+DOMAIN,gamejoin.roblox.com
+DOMAIN,gamepersistence.roblox.com
+DOMAIN,games.roblox.com
+DOMAIN,games.api.roblox.com
+DOMAIN,graphql.roblox.com
+DOMAIN,groups.roblox.com
+DOMAIN,groups.api.roblox.com
+DOMAIN,groupsmoderation.roblox.com
+DOMAIN,inventory.roblox.com
+DOMAIN,inventory.api.roblox.com
+DOMAIN,itemconfiguration.roblox.com
+DOMAIN,locale.roblox.com
+DOMAIN,localizationtables.roblox.com
+DOMAIN,m.roblox.com
+DOMAIN,matchmaking.roblox.com
+DOMAIN,matchmaking.api.roblox.com
+DOMAIN,metrics.roblox.com
+DOMAIN,notifications.roblox.com
+DOMAIN,pointbalancing.roblox.com
+DOMAIN,points.roblox.com
+DOMAIN,premiumfeatures.roblox.com
+DOMAIN,presence.roblox.com
+DOMAIN,presence.api.roblox.com
+DOMAIN,privatemessages.roblox.com
+DOMAIN,publish.roblox.com
+DOMAIN,realtime.roblox.com
+DOMAIN,roblox-setup.cache.roblox.com
+DOMAIN,roblox-update.cache.roblox.com
+DOMAIN,search.roblox.com
+DOMAIN,setup.roblox.com
+DOMAIN,setup-cdn.roblox.com
+DOMAIN,setup.cache.roblox.com
+DOMAIN,share.roblox.com
+DOMAIN,sitetest.roblox.com
+DOMAIN,studio.roblox.com
+DOMAIN,telemetry.roblox.com
+DOMAIN,textfilter.roblox.com
+DOMAIN,thumbnails.roblox.com
+DOMAIN,thumbnailsresizer.roblox.com
+DOMAIN,trades.roblox.com
+DOMAIN,translationroles.roblox.com
+DOMAIN,translations.roblox.com
+DOMAIN,tutorials.roblox.com
+DOMAIN,twostepverification.roblox.com
+DOMAIN,update.cache.roblox.com
+DOMAIN,usermoderation.roblox.com
+DOMAIN,users.roblox.com
+DOMAIN,users.api.roblox.com
+DOMAIN,versioncompatibility.roblox.com
+DOMAIN,versioncompatibility.api.roblox.com
+DOMAIN,voice.roblox.com
+DOMAIN,web.roblox.com
+DOMAIN,www.roblox.com
+
+# rbxcdn.com 已知子域名明细（素材/更新 CDN）
+DOMAIN,api.rbxcdn.com
+DOMAIN,c0.rbxcdn.com
+DOMAIN,c1.rbxcdn.com
+DOMAIN,c2.rbxcdn.com
+DOMAIN,c3.rbxcdn.com
+DOMAIN,c4.rbxcdn.com
+DOMAIN,c5.rbxcdn.com
+DOMAIN,c6.rbxcdn.com
+DOMAIN,c7.rbxcdn.com
+DOMAIN,cs.rbxcdn.com
+DOMAIN,fts.rbxcdn.com
+DOMAIN,js.rbxcdn.com
+DOMAIN,setup.rbxcdn.com
+DOMAIN,setup.cache.rbxcdn.com
+DOMAIN,static.rbxcdn.com
+DOMAIN,t0.rbxcdn.com
+DOMAIN,t1.rbxcdn.com
+DOMAIN,t2.rbxcdn.com
+DOMAIN,t3.rbxcdn.com
+DOMAIN,t4.rbxcdn.com
+DOMAIN,t5.rbxcdn.com
+DOMAIN,t6.rbxcdn.com
+DOMAIN,t7.rbxcdn.com
+DOMAIN,tr.rbxcdn.com
+
+# 第三方/疑似相关（人机验证、企业登录、中国区入口）
 DOMAIN,cdn.arkoselabs.com
 DOMAIN,roblox-api.arkoselabs.com
-
-# 中国区（罗布乐思），不玩国服可关
-DOMAIN-SUFFIX,roblox.cn
-DOMAIN-SUFFIX,rbx.cn
-DOMAIN-SUFFIX,robloxdev.cn
+DOMAIN,rbx.okta.com
 DOMAIN,roblox.qq.com
+DOMAIN,ro.blox.com
+
+# 关键词兜底（域名里带 roblox / rbxcdn 的全收，疑似的也不漏；
+# 代价是名字里带这两个词的第三方站点也会跟着走同一策略，不想要可关这两条）
+DOMAIN-KEYWORD,roblox
+DOMAIN-KEYWORD,rbxcdn

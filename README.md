@@ -31,7 +31,7 @@
   - [Muse.list —— Muse（20 条）](#muselist--muse20-条)
   - [AppleIntelligence.list —— Apple Intelligence / Siri AI（26 条）](#appleintelligencelist--apple-intelligence--siri-ai26-条)
   - [Airalo.list —— Airalo（1 条）](#airalolist--airalo1-条)
-  - [Roblox.list —— Roblox（18 条）](#robloxlist--roblox18-条)
+  - [Roblox.list —— Roblox（214 条全开）](#robloxlist--roblox214-条全开)
 - [完整配置 Feng-Shadowrocket.conf](#完整配置-feng-shadowrocketconf)
 - [顺序：规则放错位置等于没加](#顺序规则放错位置等于没加)
 - [常见问题 FAQ](#常见问题-faq)
@@ -74,7 +74,7 @@
 | `Muse.list` | 20 | Muse：主站、个人虚拟机网关、Meta AI 后端、分享内容 | 美国节点 | [Muse.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Muse.list) |
 | `AppleIntelligence.list` | 26 | Apple Intelligence / Siri AI：中继、Siri 搜索、Private Cloud Compute mask | 美国节点（或等同美国节点的 AI 组） | [AppleIntelligence.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/AppleIntelligence.list) |
 | `Airalo.list` | 1 | Airalo 消费版 App 全站 | PROXY / DIRECT，按需 | [Airalo.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Airalo.list) |
-| `Roblox.list` | 18 | Roblox：登录、接口、进游戏、素材 CDN、人机验证 | DIRECT，或固定低延迟支持 UDP 的节点（不要自动切换组） | [Roblox.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Roblox.list) |
+| `Roblox.list` | 214 | Roblox 全部域名：主域名、已知子域名明细、人机验证、中国区、关键词兜底，疑似相关的一并收 | DIRECT，或固定低延迟支持 UDP 的节点（不要自动切换组） | [Roblox.list](https://raw.githubusercontent.com/jingcaifeng666-prog/shadowrocket-rules/main/Roblox.list) |
 
 \* **币安节点不是机场自带的组，是你配置里自己建的一个组**：一个 `url-test` 组，把台湾节点和日本节点的正则用 `|` 合并，自动在日台节点里挑延迟最低的。没有日台节点时这个组会是空的，规则也就落不到节点上——先确认你的订阅里有日本、台湾节点。
 
@@ -226,20 +226,23 @@ DOMAIN-SUFFIX,airalo.com
 
 **不要加的：** `partners-api.airalo.com` 是合作伙伴 / 分销商专用接口，不要加进消费版规则。第三方（支付、登录、统计、推送）的域名也没有列进来——那条规则的目标是“让 App 能正常用”，不是“把 App 的所有流量都路由过去”。
 
-### Roblox.list —— Roblox（18 条）
+### Roblox.list —— Roblox（214 条全开）
 
-**一句话：** Roblox 的域名其实就这么几个，18 条全开盖完；「有时候能进、有时候进不去」多半不是域名漏了，是进游戏那段 UDP 的问题，这节一起说清。
+**一句话：** Roblox 相关域名全网统计合并，214 条全开，疑似的、备用的、各国的都收进来了，一条不漏；「有时候能进、有时候进不去」多半不是域名漏了，是进游戏那段 UDP 的问题，这节一起说清。
 
-**为什么 18 条就够：** 登录（`auth.roblox.com`）、接口（`apis.roblox.com`、`games.roblox.com`）、进游戏（`gamejoin.roblox.com`、`assetgame.roblox.com`）、客户端配置（`clientsettings.roblox.com`、`clientsettingscdn.roblox.com`）、素材（`assetdelivery.roblox.com`、`setup.rbxcdn.com`、`js.rbxcdn.com`、`static.rbxcdn.com`）、聊天和验证码（`chat.roblox.com`、`captcha.roblox.com`）——全是 `roblox.com` 和 `rbxcdn.com` 的子域名。`DOMAIN-SUFFIX` 一条就把子域名全盖住，把上百个 api 子域名逐条抄进来只是看着多，没有用。
+**统计口径：** 2026-12-27 全网核对后合并去重——Roblox 官方教育网络域名清单、社区 Roblox API 域名整理、DNS 过滤服务常用的 Roblox 服务域名表、社区维护的 Roblox 主域名清单。登录（`auth.roblox.com`）、接口（`apis.roblox.com`、`games.roblox.com`）、进游戏（`gamejoin.roblox.com`、`assetgame.roblox.com`）、客户端配置（`clientsettings.roblox.com`、`clientsettingscdn.roblox.com`）、素材（`assetdelivery.roblox.com`、`setup.rbxcdn.com`）这些核心子域名一条不少，下面还逐条列了明细。
 
-**18 条构成：**
+**214 条构成（默认全开）：**
 
-| 部分 | 条数 | 域名 | 说明 |
-| --- | --- | --- | --- |
-| 核心 | 4 | `roblox.com`、`rbxcdn.com`、`rbxcdn.net`、`robloxcdn.com` | 网站、登录、接口、进游戏、素材和更新 CDN |
-| 基础设施与短域名 | 8 | `rbxinfra.com`、`rbxinfra.net`、`blox.com`、`rbx.com`、`rblx.co`、`roblox.net`、`robux.com`、`robloxlabs.com` | Roblox 自有基础设施、短链和跳转域名 |
-| 人机验证 | 2 | `cdn.arkoselabs.com`、`roblox-api.arkoselabs.com` | Roblox 官方网络清单里点名的两个主机名；只收这两个，不整域收 `arkoselabs.com`，免得连坐别的网站的验证 |
-| 中国区 | 4 | `roblox.cn`、`rbx.cn`、`robloxdev.cn`、`roblox.qq.com` | 罗布乐思。不玩国服可以下载后改本地规则、行首加 `#` 关掉这 4 条，其余 14 条别关 |
+| 部分 | 条数 | 说明 |
+| --- | --- | --- |
+| 全部主域名 | 79 | `DOMAIN-SUFFIX` 后缀匹配：核心 `roblox.com`、`rbxcdn.com`、`rbxcdn.net`、`robloxcdn.com`，基础设施 `rbxinfra.com/.net`，短域名 `blox.com`、`rbx.com`、`rblx.co`，中国区 `roblox.cn`、`rbx.cn`、`robloxdev.cn`、`luobu.*`，各国域名 `roblox.jp`、`roblox.kr`、`roblox.de` 等，以及 `goblox.com`、`roblocks.com` 这类疑似备用域名，全部收 |
+| roblox.com 子域名明细 | 104 | 官方清单 + 社区 API 整理的已知子域名逐条列出：登录、接口、进游戏、聊天、素材、遥测全在。后缀本来就盖住，逐条列是防漏、防以后改名 |
+| rbxcdn.com 子域名明细 | 24 | 素材 / 更新 CDN 的已知子域名（`setup`、`js`、`static`、`fts`、`c0`–`c7`、`t0`–`t7` 等） |
+| 第三方 / 疑似相关 | 5 | 人机验证 `cdn.arkoselabs.com`、`roblox-api.arkoselabs.com`，企业登录 `rbx.okta.com`，中国区入口 `roblox.qq.com`，`ro.blox.com`。另外 `arkoselabs.com` 整域也在主域名表里全开，代价是别的网站用 Arkose 验证时也会跟着走同一策略 |
+| 关键词兜底 | 2 | `DOMAIN-KEYWORD,roblox`、`DOMAIN-KEYWORD,rbxcdn`：域名里带这两个词的全收，疑似的也不漏。代价是名字里带 roblox 的第三方站点也会连坐，不想要可关这两条 |
+
+不想要哪部分，下载后改本地规则、行首加 `#` 关掉即可。核心的 `roblox.com`、`rbxcdn.com` 两条别关。
 
 **策略怎么选：**
 
@@ -346,7 +349,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 
 | 日期 | 版本 | 改动 |
 | --- | --- | --- |
-| 2026-12-27 | — | 新增 Roblox.list（18 条全开）：核心后缀盖全部子域名，附 UDP 进不去游戏的排查（节点 UDP 支持、自动切换组、启动不支持代理） |
+| 2026-12-27 | — | 新增 Roblox.list（214 条全开）：全网统计合并主域名 + 子域名明细 + 疑似相关 + 关键词兜底，附 UDP 进不去游戏的排查（节点 UDP 支持、自动切换组、启动不支持代理） |
 | 2026-12-15 | — | AppleIntelligence.list 更新为 26 条合并全开版：6 处来源去重（24 个唯一主机名），iPhone 真机实测核心 13 条配置模式报错、26 条全开可用 |
 | 2026-12-15 | v5 | 完整配置更新 v5：Siri AI 26 条 + Muse 32 条全开改走两个新仓库链接；Muse.list 说明同步 32 条全开 |
 | 2026-12-15 | — | Muse.list 更新为 20 条：全网复核新增 hatch.club、node.hatch.one、实时语音与听写端点、ai.meta.com 等 8 条 |
@@ -365,7 +368,7 @@ RULE-SET 那行本身只算 1 条规则，里面的 237 条是远程拉取的，
 - **Muse.list**：核心 4 域来自 [qq2292228620-svg/Muse.Loon.rule](https://github.com/qq2292228620-svg/Muse.Loon.rule) 的 Muse.list；扩展参考 [rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)（Meta / Muse AI 节）、[SynlenceLab/SynlenceRule 的 AI.list](https://github.com/SynlenceLab/SynlenceRule)（2026-12-15 版）、[nullgen-inc/ai-blocklist](https://github.com/nullgen-inc/ai-blocklist) 的 Muse 域名表、Muse Chrome 扩展权限与社区逆向端点，2026-12-15 全网复核后扩到 20 条。
 - **AppleIntelligence.list**：2026-12-15 合并 6 处来源——[SynlenceLab/SynlenceRule](https://github.com/SynlenceLab/SynlenceRule)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[SukkaW/Surge](https://github.com/SukkaW/Surge)、[rules.aapls.com 的 Ai.list](https://rules.aapls.com/RuleSet/Ai.list)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[RonZhu/apple-intelligence-china-mac](https://github.com/RonZhu/apple-intelligence-china-mac) 与 dler-io/Rules，逐个抓取原文核对、去重后 26 条全部启用（真机实测核心 13 条不够）。
 - **Airalo.list**：2026-12-08 实测整理，详见本仓库的整理结论（消费版无单独 API 域名）。
-- **Roblox.list**：2026-12-27 整理，参考 Roblox 官方教育网络域名清单（14 个主机名 + UDP 49152–65535 + 启动不支持代理）、社区 Roblox API 域名整理与 DNS 过滤服务常用的 Roblox 域名表，合并成 18 条后缀 / 主机名规则。
+- **Roblox.list**：2026-12-27 整理，参考 Roblox 官方教育网络域名清单（14 个主机名 + UDP 49152–65535 + 启动不支持代理）、社区 Roblox API 域名整理与 DNS 过滤服务常用的 Roblox 域名表，合并成 214 条全开规则。
 - **Feng-Shadowrocket.conf**：基于 [lazy_group.conf](https://lowertop.github.io/Shadowrocket/lazy_group.conf)（2026-12-01 版）定制。
 - 感谢以上上游作者。规则本身是公开信息的整理，版权归各自原作者所有。
 
